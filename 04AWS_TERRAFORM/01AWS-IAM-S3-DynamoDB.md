@@ -1,5 +1,7 @@
 # Terraform with AWS: IAM, S3, DynamoDB
 
+> The tables below list only common resources. Full list: [AWS provider documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs).
+
 ## AWS Provider and Credentials
 
 - Terraform needs a region and an access key pair (access key ID and secret access key).
@@ -74,5 +76,28 @@ resource "aws_s3_object" "finance-2020" {
   bucket = aws_s3_bucket.finance.id
   key    = "finance-2020.doc"                 # object name in the bucket
   source = "/root/finance/finance-2020.doc"   # local file to upload
+}
+```
+
+
+## DynamoDB
+
+DynamoDB is a NoSQL database fully managed by AWS.
+
+| Resource | Purpose |
+|---|---|
+| `aws_dynamodb_table` | Creates a table |
+| `aws_dynamodb_table_item` | Adds one item to the table |
+
+```hcl
+resource "aws_dynamodb_table" "cars" {
+  name         = "cars"
+  hash_key     = "VIN"               # primary key
+  billing_mode = "PAY_PER_REQUEST"
+
+  attribute {
+    name = "VIN"
+    type = "S"
+  }
 }
 ```
