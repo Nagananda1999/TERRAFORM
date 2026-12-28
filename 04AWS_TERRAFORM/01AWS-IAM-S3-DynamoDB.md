@@ -47,3 +47,32 @@ resource "aws_iam_user_policy_attachment" "lucy-admin-access" {
 ```
 
 - The policy JSON can come from a file with `file()`, or be written inline with heredoc syntax (`<<EOF ... EOF`).
+
+
+
+## S3
+
+S3 stores files as objects in buckets. It is not suitable for an OS or a database.
+
+- Bucket names must be globally unique and DNS-compliant, because each bucket gets a DNS name.
+
+| Resource | Purpose |
+|---|---|
+| `aws_s3_bucket` | Creates a bucket |
+| `aws_s3_object` | Uploads a file to the bucket |
+| `aws_s3_bucket_policy` | Controls who can access the bucket (JSON policy) |
+
+```hcl
+resource "aws_s3_bucket" "finance" {
+  bucket = "finance-12345"
+  tags = {
+    Description = "Finance and Payroll"
+  }
+}
+
+resource "aws_s3_object" "finance-2020" {
+  bucket = aws_s3_bucket.finance.id
+  key    = "finance-2020.doc"                 # object name in the bucket
+  source = "/root/finance/finance-2020.doc"   # local file to upload
+}
+```
